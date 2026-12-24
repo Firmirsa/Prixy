@@ -51,6 +51,7 @@ Aucune dépendance à installer. Node 22 ou plus récent.
 | `npm test` | Teste la lecture des prix et la conversion |
 | `CHROME=… npm run test:browser` | Teste l'extension dans [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) |
 | `npm run sync` | Recopie les jetons de design dans la popup |
+| `npm run site` | Construit le site dans `docs/` (ajouter `-- --taux` pour les taux du jour) |
 | `npm run logo` | Régénère le logo (avec `CHROME=…` pour les PNG) |
 | `npm run zip` | Prépare `dist/prixy-chrome.zip` pour le Chrome Web Store |
 
@@ -62,6 +63,7 @@ Aucune dépendance à installer. Node 22 ou plus récent.
 | `extension/popup/` | Fenêtre de l'extension |
 | `design/` | [Design system](design/DESIGN.md), jetons, logo |
 | `safari/` | Projet Xcode |
+| `site/` | Textes, style et démo du site ; `docs/` est généré |
 
 ## Limites connues
 

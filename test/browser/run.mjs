@@ -120,6 +120,7 @@ try {
   check("fiche étroite : étiquette sous le prix", [await text("#narrow"), await labels("#narrow"), await page.run(`document.querySelector("#narrow p + prixy-price") !== null`)], ["¥4,129,850", ["25 812 €"], true]);
   check("loyers « /Mois » en deux balises", await labels("#rent"), ["800,00 €", "189 000 €"]);
   check("prix par nuit en quatre balises", await labels("#night"), ["96,00 €"]);
+  check("zone que le site exclut", await labels("#off"), []);
   check("composant web", await page.run(`document.querySelector("#shadow").shadowRoot.querySelectorAll("prixy-price").length`), 1);
   await page.shot("page-beside");
 

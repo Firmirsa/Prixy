@@ -4,7 +4,7 @@
   const { api } = P;
 
   const TAG = "prixy-price";
-  const SKIP = `script,style,noscript,template,textarea,input,select,code,pre,kbd,svg,math,${TAG},[contenteditable=""],[contenteditable=true]`;
+  const SKIP = `script,style,noscript,template,textarea,input,select,code,pre,kbd,svg,math,${TAG},[data-prixy=off],[contenteditable=""],[contenteditable=true]`;
   const MAX_UNIT_LENGTH = 40;   // un prix éclaté en plusieurs balises reste court
   const NODES_PER_SLICE = 1500; // rend la main au navigateur entre deux tranches
 
