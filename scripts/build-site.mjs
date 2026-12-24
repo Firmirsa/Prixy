@@ -10,8 +10,8 @@ import texts from "../site/texts.mjs";
 // À remplir quand Prixy sera publié : les boutons du site changent tout seuls.
 const STORES = { chrome: null, safari: null };
 
-const REPO = "https://github.com/Firmirsa/prixy";
-const SITE = "https://firmirsa.github.io/prixy/";
+const REPO = "https://github.com/Firmirsa/Prixy";
+const SITE = "https://firmirsa.github.io/Prixy/";
 const CURRENCIES = "EUR USD GBP CHF CAD AUD JPY SEK NOK DKK PLN CZK TRY BRL MXN INR CNY KRW SGD THB MAD".split(" ");
 
 // La boutique de l'avant/après : nom, dessin, prix, et prix de rechange si le visiteur paie en yens.
