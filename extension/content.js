@@ -15,6 +15,7 @@
   // { host, texts: [{node, original, written}], added: [Node] }. Il est toujours réversible.
   const changes = new Set();
   const changeOf = new WeakMap(); // nœud texte -> changement
+  const liveLabels = new WeakSet(); // étiquettes posées par nous et toujours valables
   const ambiguousSeen = new Map(); // signe ambigu -> devise retenue
 
   // ---------- Contexte de la page ----------
@@ -81,6 +82,10 @@
   function makeLabel(text, original, old) {
     const label = document.createElement(TAG);
     label.title = originalTitle(original);
+    // Google Traduction entre jusque dans l'étiquette et la réécrit (« 12 euros »).
+    label.translate = false;
+    label.className = "notranslate";
+    liveLabels.add(label);
     if (old) label.setAttribute("old", old);
     const root = label.attachShadow({ mode: "open" });
     root.adoptedStyleSheets = [sheet];
@@ -227,7 +232,7 @@
 
   function undo(change) {
     changes.delete(change);
-    for (const node of change.added) node.remove();
+    for (const node of change.added) { liveLabels.delete(node); node.remove(); }
     if (change.titled && change.titled.title === change.title) change.titled.removeAttribute("title");
     for (const { node, original, written } of change.texts) {
       changeOf.delete(node);
@@ -353,6 +358,14 @@
     }
   }
 
+  // Étiquette qui n'est plus à nous : remise en place par le site ou un traducteur
+  // après son retrait, ou laissée par une ancienne copie de Prixy.
+  function removeStrays(root) {
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    const labels = root.localName === TAG ? [root] : root.querySelectorAll(TAG);
+    for (const label of labels) if (!liveLabels.has(label)) label.remove();
+  }
+
   function onMutations(records) {
     for (const { type, target, addedNodes, removedNodes } of records) {
       if (type === "characterData") {
@@ -367,7 +380,10 @@
         }
       }
       // Un morceau ajouté peut compléter un prix : on relit depuis le parent.
-      for (const node of addedNodes) queue.add(node.nodeType === Node.TEXT_NODE ? target : node);
+      for (const node of addedNodes) {
+        removeStrays(node);
+        queue.add(node.nodeType === Node.TEXT_NODE ? target : node);
+      }
     }
     observer.takeRecords();
     schedule();
@@ -426,6 +442,7 @@
     if (!rates) return;
     context = readContext();
     running = true;
+    removeStrays(document.body);
     observe(document.body);
     queue.add(document.body);
     await flush();
@@ -433,10 +450,22 @@
 
   let restarting = Promise.resolve();
   function restart() {
-    restarting = restarting.then(() => { stop(); return start(); }).catch((error) => console.debug("Prixy :", error));
+    restarting = restarting.then(() => { stop(); return retired ? undefined : start(); }).catch((error) => console.debug("Prixy :", error));
   }
 
-  let launched = false;
+  let launched = false, retired = false;
+
+  // Après une mise à jour, le navigateur peut lancer une nouvelle copie de Prixy
+  // dans une page où l'ancienne tourne encore. La dernière arrivée prend le relais.
+  const TAKEOVER = "prixy:takeover";
+  function takeOver() {
+    document.dispatchEvent(new Event(TAKEOVER));
+    document.addEventListener(TAKEOVER, () => {
+      retired = true;
+      restarting = restarting.then(stop);
+      stop();
+    }, { once: true });
+  }
 
   api.storage.onChanged.addListener((changed, area) => {
     if (area === "local" && P.SETTING_KEYS.some((key) => key in changed) && launched) restart();
@@ -444,7 +473,7 @@
 
   // La popup demande où en est la page (cadre principal seulement).
   api.runtime.onMessage.addListener((message, _sender, reply) => {
-    if (message?.type !== "status" || window !== window.top) return false;
+    if (message?.type !== "status" || retired || window !== window.top) return false;
     let count = 0;
     for (const change of changes) count += change.count ?? 1;
     reply({ host: topHost(), count, ambiguous: Object.fromEntries(ambiguousSeen), noRates: !rates });
@@ -457,6 +486,7 @@
   function launch() {
     if (launched || !document.body) return;
     launched = true;
+    takeOver();
     restart();
   }
   const soon = () => setTimeout(launch, 200);

@@ -126,6 +126,11 @@ try {
   await page.run(`document.querySelector("#live").innerHTML = "Now <b>$50</b>"; document.querySelector("#react").firstChild.nodeValue = "$20"; document.querySelector("#narrow p").innerHTML = "<font><font>4 129 850 yens</font></font>"; document.querySelector("#para").firstChild.nodeValue = "Now $100 only"`);
   await wait(500);
   check("page traduite : « yens » en toutes lettres", [await labels("#narrow"), await page.run(`document.querySelector("#narrow p + prixy-price") !== null`)], [["25 812 €"], true]);
+  check("étiquette orpheline retirée", await labels("#stray"), ["8,00 €"]);
+  check("étiquettes protégées des traducteurs", await page.run(`[...document.querySelectorAll("prixy-price")].every((l) => !l.translate && l.classList.contains("notranslate"))`), true);
+  await page.run(`(() => { const p = document.querySelector("#stray"); const label = p.querySelector("prixy-price"); p.firstChild.nodeValue = "Only $20"; setTimeout(() => p.append(label), 300); })()`);
+  await wait(800);
+  check("étiquette retirée puis remise par le site", await labels("#stray"), ["16,00 €"]);
   check("contenu ajouté après coup", await labels("#live"), ["40,00 €"]);
   check("prix modifié par le site", await labels("#react"), ["16,00 €"]);
   check("texte découpé puis réécrit par le site", await text("#para"), "Now $100 only");
@@ -175,7 +180,7 @@ try {
   `);
   await popup.run("location.reload()");
   await wait(1200);
-  check("popup : état de la page", await popup.run(`document.querySelector("#status").textContent`), "18 prix convertis");
+  check("popup : état de la page", await popup.run(`document.querySelector("#status").textContent`), "19 prix convertis");
   check("popup : devise", await popup.run(`document.querySelector("#code").textContent`), "EUR");
   check("popup : calcul", await popup.run(`document.querySelector("#result").textContent.replace(/\\s/g, " ")`), "= 80,00 €");
   await popup.run(`document.querySelector("#swap").click()`);
