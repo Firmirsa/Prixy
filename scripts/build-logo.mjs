@@ -19,6 +19,8 @@ const svg = (w, h, body, label = "Prixy") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>\n`;
 
 const icon = svg(128, 128, `<rect width="128" height="128" rx="30" fill="${YELLOW}"/>${coin(INK)}`);
+// Le Chrome Web Store demande un dessin de 96 px dans une image de 128 px.
+const storeIcon = svg(128, 128, `<g transform="translate(16 16) scale(.75)"><rect width="128" height="128" rx="30" fill="${YELLOW}"/>${coin(INK)}</g>`);
 const appIcon = svg(128, 128, `<rect width="128" height="128" fill="${YELLOW}"/>${coin(INK)}`);
 
 // Lettres du mot : cercles et traits seulement, comme des pièces et des tranches.
@@ -74,14 +76,17 @@ for (const [path, content] of Object.entries(files)) writeFileSync(join(root, pa
 
 if (process.env.CHROME) {
   const dir = mkdtempSync(join(tmpdir(), "prixy-"));
-  const png = (source, size, target) => {
+  // Sans écran, Chrome coupe le bas des petites fenêtres : 96 et 128 px sont dessinés en grand puis réduits.
+  const png = (source, wanted, target) => {
+    const size = [96, 128].includes(wanted) ? wanted * 8 : wanted;
     const page = join(dir, "page.html");
     writeFileSync(page, `<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${source}`);
     execFileSync(process.env.CHROME, ["--headless=new", "--no-first-run", `--user-data-dir=${join(dir, "profile")}`,
       "--default-background-color=00000000", "--hide-scrollbars", `--window-size=${size},${size}`,
       `--screenshot=${join(root, target)}`, `file://${page}`], { stdio: "ignore" });
+    if (size !== wanted) execFileSync("sips", ["-z", wanted, wanted, join(root, target)].map(String), { stdio: "ignore" });
   };
-  for (const size of [16, 32, 48, 96, 128, 256, 512]) png(icon, size, `extension/icons/${size}.png`);
+  for (const size of [16, 32, 48, 96, 128, 256, 512]) png(size === 128 ? storeIcon : icon, size, `extension/icons/${size}.png`);
   png(appIcon, 1024, "design/logo/app-icon-1024.png");
   rmSync(dir, { recursive: true, force: true });
 }
