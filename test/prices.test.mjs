@@ -87,3 +87,13 @@ test("devise par défaut selon la langue", () => {
   assert.equal(currencyFromLocale("zh-Hant-TW"), "TWD");
   assert.equal(currencyFromLocale("ja"), "JPY");
 });
+
+test("devises écrites en toutes lettres", () => {
+  assert.deepEqual(read("3 199 850 yens"), [[3199850, "JPY"]]);
+  assert.deepEqual(read("4\u00a0789\u00a0850\u00a0yens"), [[4789850, "JPY"]]);
+  assert.deepEqual(read("120 US dollars"), [[120, "USD"]]);
+  assert.deepEqual(read("30 dollars", { host: "shop.ca" }), [[30, "CAD"]]);
+  assert.deepEqual(read("990 couronnes suédoises"), [[990, "SEK"]]);
+  assert.deepEqual(read("2 millions de dollars"), []);
+  assert.deepEqual(read("Team A 3 won, 5 pounds of rice, 12 livres, euro 2024"), []);
+});

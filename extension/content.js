@@ -135,10 +135,11 @@
     const box = label.getBoundingClientRect();
     let element = label.parentElement;
     for (let level = 0; element && level < 5; level++, element = element.parentElement) {
+      const style = getComputedStyle(element);
+      if (style.display === "inline") continue; // sa largeur est celle du texte, pas de la case
       const frame = element.getBoundingClientRect();
       if (frame.width > 200) return null;
-      const style = getComputedStyle(element);
-      if (style.display === "inline" || (style.overflowX === "visible" && parseFloat(style.borderRadius) < 20)) continue;
+      if (style.overflowX === "visible" && parseFloat(style.borderRadius) < 20) continue;
       const round = parseFloat(style.borderRadius) >= (style.borderRadius.includes("%") ? 50 : frame.width / 2);
       if (round && Math.abs(frame.width - frame.height) < frame.width * .3) {
         // Pastille ronde : les coins de l'étiquette doivent tenir dans le cercle.
@@ -319,7 +320,8 @@
   function plan(node) {
     if (!node.isConnected || changeOf.has(node) || !/\d/.test(node.nodeValue) || isSkipped(node)) return null;
     const split = splitPrice(node);
-    if (split) split.old = isStruck(split.element);
+    // IKEA barre chaque chiffre plutôt que le bloc : on regarde là où ils sont.
+    if (split) split.old = isStruck(split.nodes.find((n) => /\d/.test(n.nodeValue)).parentElement);
     if (split) return () => { if (!split.nodes.some((n) => changeOf.has(n))) applySplit(split); };
     const jobs = textJobs(node);
     if (jobs.length) jobs.old = isStruck(node.parentElement);

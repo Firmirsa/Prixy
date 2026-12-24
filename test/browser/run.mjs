@@ -116,14 +116,16 @@ try {
   check("prix barré, étiquette discrète", await page.run(`document.querySelector("#old prixy-price").hasAttribute("old")`), true);
   check("pastille trop petite : remplacé sur place", [await text("#pill"), await page.run(`document.querySelector("#pill b").title.includes("$80")`)], ["-64,00 €", true]);
   check("prix écrit deux fois, une étiquette", await labels("#twin"), ["72,00 €"]);
+  check("chiffres barrés un par un", await page.run(`document.querySelector("#digits prixy-price").hasAttribute("old")`), true);
   check("fiche étroite : étiquette sous le prix", [await text("#narrow"), await labels("#narrow"), await page.run(`document.querySelector("#narrow p + prixy-price") !== null`)], ["¥4,129,850", ["25 812 €"], true]);
   check("loyers « /Mois » en deux balises", await labels("#rent"), ["800,00 €", "189 000 €"]);
   check("prix par nuit en quatre balises", await labels("#night"), ["96,00 €"]);
   check("composant web", await page.run(`document.querySelector("#shadow").shadowRoot.querySelectorAll("prixy-price").length`), 1);
   await page.shot("page-beside");
 
-  await page.run(`document.querySelector("#live").innerHTML = "Now <b>$50</b>"; document.querySelector("#react").firstChild.nodeValue = "$20"; document.querySelector("#para").firstChild.nodeValue = "Now $100 only"`);
+  await page.run(`document.querySelector("#live").innerHTML = "Now <b>$50</b>"; document.querySelector("#react").firstChild.nodeValue = "$20"; document.querySelector("#narrow p").innerHTML = "<font><font>4 129 850 yens</font></font>"; document.querySelector("#para").firstChild.nodeValue = "Now $100 only"`);
   await wait(500);
+  check("page traduite : « yens » en toutes lettres", [await labels("#narrow"), await page.run(`document.querySelector("#narrow p + prixy-price") !== null`)], [["25 812 €"], true]);
   check("contenu ajouté après coup", await labels("#live"), ["40,00 €"]);
   check("prix modifié par le site", await labels("#react"), ["16,00 €"]);
   check("texte découpé puis réécrit par le site", await text("#para"), "Now $100 only");
@@ -156,7 +158,7 @@ try {
   check("site en pause : page rendue telle quelle", [await text("#sup"), await text("#simple"), await labels("#simple")], ["$1995", "$49.90", []]);
 
   check("infobulles retirées", await page.run(`document.querySelectorAll("[title]").length`), 0);
-  check("fiche étroite rendue telle quelle", await page.run(`document.querySelector("#narrow").innerHTML`), "<p>¥4,129,850</p>");
+  check("fiche étroite rendue telle quelle", await page.run(`document.querySelector("#narrow").innerHTML`), "<p><font><font>4 129 850 yens</font></font></p>");
   check("5 000 prix retirés sans trace", [await huge.run(count), await huge.run(`document.querySelectorAll("p")[41].childNodes.length + document.querySelectorAll("p")[41].textContent`)], [0, "1From $42.50 each"]);
 
   await freeze({ pausedHosts: [], signs: { "127.0.0.1": { $: "CAD" } } });
@@ -173,7 +175,7 @@ try {
   `);
   await popup.run("location.reload()");
   await wait(1200);
-  check("popup : état de la page", await popup.run(`document.querySelector("#status").textContent`), "17 prix convertis");
+  check("popup : état de la page", await popup.run(`document.querySelector("#status").textContent`), "18 prix convertis");
   check("popup : devise", await popup.run(`document.querySelector("#code").textContent`), "EUR");
   check("popup : calcul", await popup.run(`document.querySelector("#result").textContent.replace(/\\s/g, " ")`), "= 80,00 €");
   await popup.run(`document.querySelector("#swap").click()`);

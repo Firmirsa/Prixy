@@ -27,6 +27,19 @@
   };
   const ALIASES = { "Kr": "kr", "kr.": "kr", "Kr.": "kr", "￥": "¥", "Lei": "lei", "KČ": "Kč", "ZŁ": "zł", "SFr": "SFr." };
 
+  // Devises en toutes lettres, reconnues après le nombre seulement (« 300 yens »).
+  // Les traducteurs automatiques écrivent souvent les prix ainsi. Absents exprès :
+  // « won », « pounds », « livres » et « couronnes » seuls, trop souvent autre chose.
+  const NAMES = {
+    "yen": "JPY", "yens": "JPY", "yuan": "CNY", "yuans": "CNY", "baht": "THB", "bahts": "THB",
+    "euro": "EUR", "euros": "EUR", "dollar": "$", "dollars": "$",
+    "US dollars": "USD", "dollars américains": "USD", "dollars canadiens": "CAD", "dollars australiens": "AUD",
+    "livres sterling": "GBP", "pounds sterling": "GBP", "francs suisses": "CHF", "Swiss francs": "CHF",
+    "couronnes suédoises": "SEK", "couronnes norvégiennes": "NOK", "couronnes danoises": "DKK",
+    "Swedish kronor": "SEK", "Norwegian kroner": "NOK", "Danish kroner": "DKK",
+    "zloty": "PLN", "zlotys": "PLN",
+  };
+
   // Codes ISO acceptés dans une page.
   const CODES = (
     "EUR USD GBP CHF CAD AUD NZD JPY CNY KRW INR SEK NOK DKK ISK PLN CZK HUF RON BGN TRY RUB UAH " +
@@ -89,7 +102,7 @@
    * métadonnées du site, domaine, langue, et choix manuel de l'utilisateur.
    */
   function resolveSign(raw, context = {}) {
-    const sign = ALIASES[raw] || raw;
+    const sign = ALIASES[raw] || NAMES[raw] || raw;
     if (SIGNS[sign]) return SIGNS[sign];
     const hints = [context.declared, currencyFromHost(context.host), currencyFromLocale(context.lang)];
 
@@ -104,7 +117,7 @@
   }
 
   globalThis.Prixy = Object.assign(globalThis.Prixy || {}, {
-    SIGNS, AMBIGUOUS, ALIASES, CODES, THREE_DECIMALS,
+    SIGNS, AMBIGUOUS, ALIASES, NAMES, CODES, THREE_DECIMALS,
     currencyFromLocale, currencyFromHost, resolveSign,
   });
 })();

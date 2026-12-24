@@ -3,10 +3,10 @@
   const P = globalThis.Prixy;
 
   const escape = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-  const signs = [...Object.keys(P.SIGNS), ...Object.keys(P.AMBIGUOUS), ...Object.keys(P.ALIASES), ...P.CODES]
-    .sort((a, b) => b.length - a.length)
-    .map(escape)
-    .join("|");
+  const anyOf = (words) => words.sort((a, b) => b.length - a.length).map(escape).join("|");
+  const known = [...Object.keys(P.SIGNS), ...Object.keys(P.AMBIGUOUS), ...Object.keys(P.ALIASES), ...P.CODES];
+  const signs = anyOf([...known]);
+  const signsAndNames = anyOf([...known, ...Object.keys(P.NAMES)]);
 
   // Milliers : 1 299 / 1.299 / 1,299 / 1'299 / 1,00,000 — ou une suite de chiffres simple.
   const number = (gap) =>
@@ -26,10 +26,10 @@
   // « 25 € », « 10–20 € », « 3 millions d'€ » n'est pas géré
   const after =
     `(?:(?<min2>${number(" " + NARROW)})(?:[-–—]| – ))?(?<num2>${number(" " + NARROW)})` +
-    `${MULTIPLIER.replace("NAME", "mult2")}${SPACE}(?<sign2>${signs})(?![\\p{L}\\p{N}])`;
+    `${MULTIPLIER.replace("NAME", "mult2")}${SPACE}(?<sign2>${signsAndNames})(?![\\p{L}\\p{N}])`;
   const PRICE = new RegExp(`(?<![\\p{L}\\p{N}.,])(?:${before}|${inside}|${after})`, "gu");
 
-  const HAS_SIGN = new RegExp(`(?:${signs})`, "u");
+  const HAS_SIGN = new RegExp(`(?:${signsAndNames})`, "u");
 
   const MULTIPLIERS = [
     [/^(k|thousand)$/i, 1e3],
@@ -68,7 +68,7 @@
     for (const m of text.matchAll(PRICE)) {
       const g = m.groups;
       const rawSign = g.sign1 || g.sign2 || g.sign3;
-      const sign = P.ALIASES[rawSign] || rawSign;
+      const sign = P.ALIASES[rawSign] || P.NAMES[rawSign] || rawSign;
       let currency = P.resolveSign(rawSign, context);
       // « $25 CAD » : le code écrit après lève l'ambiguïté du signe.
       if (g.code && P.AMBIGUOUS[sign]?.options.includes(g.code)) currency = g.code;
