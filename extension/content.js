@@ -67,6 +67,8 @@
       padding: 0 .45em 0 .7em; color: #17211d; background: #ffd02e;
       border-radius: .2em; clip-path: polygon(.4em 0, 100% 0, 100% 100%, .4em 100%, 0 50%);
     }
+    /* Montant affiché par le style : la traduction de Safari réécrit tout vrai texte. */
+    span::before { content: attr(data-price); }
     /* Ancien prix barré : l'étiquette s'efface pour laisser la vedette au prix actuel. */
     :host([old]) span { padding: 0 .1em; color: inherit; background: none; clip-path: none; font-weight: 500; opacity: .75; text-decoration: line-through; }
     :host([old=drawn]) span { text-decoration: none; }
@@ -90,7 +92,7 @@
     const root = label.attachShadow({ mode: "open" });
     root.adoptedStyleSheets = [sheet];
     const span = document.createElement("span");
-    span.textContent = text;
+    span.dataset.price = text;
     root.append(span);
     return label;
   }

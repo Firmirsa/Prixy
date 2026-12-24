@@ -23,11 +23,14 @@
     `(?:${SPACE}(?<code>${P.CODES.join("|")})(?![\\p{L}\\p{N}]| ?\\d))?`;
   // « 12€99 »
   const inside = `(?<num3>\\d+)(?<sign3>[€£$])(?<cents>\\d{2})(?!\\d)`;
+  // « 13 929 ¥850 » : la traduction de Safari glisse parfois le ¥ dans le nombre.
+  const moved =
+    `(?<num4>\\d{1,3}(?:[ ${NARROW}.,]\\d{3})+)${SPACE}(?<sign4>[¥￥])(?<tail>\\d{3})(?![.,]?\\d)`;
   // « 25 € », « 10–20 € », « 3 millions d'€ » n'est pas géré
   const after =
     `(?:(?<min2>${number(" " + NARROW)})(?:[-–—]| – ))?(?<num2>${number(" " + NARROW)})` +
     `${MULTIPLIER.replace("NAME", "mult2")}${SPACE}(?<sign2>${signsAndNames})(?![\\p{L}\\p{N}])`;
-  const PRICE = new RegExp(`(?<![\\p{L}\\p{N}.,])(?:${before}|${inside}|${after})`, "gu");
+  const PRICE = new RegExp(`(?<![\\p{L}\\p{N}.,])(?:${moved}|${before}|${inside}|${after})`, "gu");
 
   const HAS_SIGN = new RegExp(`(?:${signsAndNames})`, "u");
 
@@ -67,7 +70,7 @@
     const found = [];
     for (const m of text.matchAll(PRICE)) {
       const g = m.groups;
-      const rawSign = g.sign1 || g.sign2 || g.sign3;
+      const rawSign = g.sign1 || g.sign2 || g.sign3 || g.sign4;
       const sign = P.ALIASES[rawSign] || P.NAMES[rawSign] || rawSign;
       let currency = P.resolveSign(rawSign, context);
       // « $25 CAD » : le code écrit après lève l'ambiguïté du signe.
@@ -76,7 +79,8 @@
 
       const parse = (raw) => parseNumber(raw, currency, context.lang);
       let amount, max = null;
-      if (g.num3) amount = Number(`${g.num3}.${g.cents}`);
+      if (g.num4) amount = Number(g.num4.replace(/\D/g, "") + g.tail);
+      else if (g.num3) amount = Number(`${g.num3}.${g.cents}`);
       else if (g.num1) [amount, max] = [parse(g.num1), g.max1 ? parse(g.max1) : null];
       else if (g.min2) [amount, max] = [parse(g.min2), parse(g.num2)];
       else amount = parse(g.num2);

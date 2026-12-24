@@ -100,7 +100,7 @@ try {
   await freeze({ currency: "EUR" });
 
   const page = await open(url, { width: 900, height: 900 });
-  const labels = (css) => page.run(`[...document.querySelector(${JSON.stringify(css)}).querySelectorAll("prixy-price")].map(e => e.shadowRoot.textContent.replace(/\\s/g, " "))`);
+  const labels = (css) => page.run(`[...document.querySelector(${JSON.stringify(css)}).querySelectorAll("prixy-price")].map(e => e.shadowRoot.querySelector("span").dataset.price.replace(/\\s/g, " "))`);
   const text = (css) => page.run(`document.querySelector(${JSON.stringify(css)}).textContent.replace(/[\\u00a0\\u202f]/g, " ")`);
 
   check("paragraphe", await labels("#para"), ["20,00 €", "1 040 €", "50,00 €"]);
@@ -127,6 +127,7 @@ try {
   await wait(500);
   check("page traduite : « yens » en toutes lettres", [await labels("#narrow"), await page.run(`document.querySelector("#narrow p + prixy-price") !== null`)], [["25 812 €"], true]);
   check("étiquette orpheline retirée", await labels("#stray"), ["8,00 €"]);
+  check("aucun texte à traduire dans l'étiquette", await page.run(`(() => { const r = document.querySelector("#simple prixy-price").shadowRoot; return [r.textContent, getComputedStyle(r.firstChild, "::before").content.replace(/\\s/g, " "), r.firstChild.getBoundingClientRect().width > 30]; })()`), ["", '"39,92 €"', true]);
   check("étiquettes protégées des traducteurs", await page.run(`[...document.querySelectorAll("prixy-price")].every((l) => !l.translate && l.classList.contains("notranslate"))`), true);
   await page.run(`(() => { const p = document.querySelector("#stray"); const label = p.querySelector("prixy-price"); p.firstChild.nodeValue = "Only $20"; setTimeout(() => p.append(label), 300); })()`);
   await wait(800);

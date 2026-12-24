@@ -97,3 +97,11 @@ test("devises écrites en toutes lettres", () => {
   assert.deepEqual(read("2 millions de dollars"), []);
   assert.deepEqual(read("Team A 3 won, 5 pounds of rice, 12 livres, euro 2024"), []);
 });
+
+test("¥ déplacé au milieu du nombre par un traducteur", () => {
+  assert.deepEqual(read("13 929 ¥850"), [[13929850, "JPY"]]);
+  assert.deepEqual(read("13\u00a0929\u00a0¥850"), [[13929850, "JPY"]]);
+  assert.deepEqual(read("▼¥409100"), [[409100, "JPY"]]);
+  assert.deepEqual(read("4 129 850 ¥"), [[4129850, "JPY"]]);
+  assert.deepEqual(read("100 ¥, 200 ¥"), [[100, "JPY"], [200, "JPY"]]);
+});
