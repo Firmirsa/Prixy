@@ -1,0 +1,91 @@
+{
+  "name": {
+    "message": "Prixy : les prix dans ta devise"
+  },
+  "description": {
+    "message": "Convertit les prix étrangers dans ta devise, directement sur la page. Sans compte, sans pistage."
+  },
+  "convertTo": {
+    "message": "Je paie en"
+  },
+  "thisSite": {
+    "message": "Convertir sur ce site"
+  },
+  "countNone": {
+    "message": "Aucun prix étranger ici"
+  },
+  "countOne": {
+    "message": "1 prix converti"
+  },
+  "countMany": {
+    "message": "$COUNT$ prix convertis",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "paused": {
+    "message": "En pause ici"
+  },
+  "unavailable": {
+    "message": "Cette page ne peut pas être convertie"
+  },
+  "unavailableHint": {
+    "message": "Prixy n’est pas encore actif sur cet onglet"
+  },
+  "noRates": {
+    "message": "Taux introuvables. Vérifie ta connexion."
+  },
+  "signMeans": {
+    "message": "Ici, $SIGN$ veut dire",
+    "placeholders": {
+      "sign": {
+        "content": "$1"
+      }
+    }
+  },
+  "display": {
+    "message": "Affichage"
+  },
+  "beside": {
+    "message": "À côté"
+  },
+  "replace": {
+    "message": "À la place"
+  },
+  "calculator": {
+    "message": "Conversion rapide"
+  },
+  "amount": {
+    "message": "Montant"
+  },
+  "from": {
+    "message": "Devise de départ"
+  },
+  "ratesFrom": {
+    "message": "Taux du $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelTitle": {
+    "message": "Prix d’origine : $PRICE$ (taux du $DATE$)",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "reload": {
+    "message": "Recharger la page"
+  },
+  "swap": {
+    "message": "Inverser le sens"
+  }
+}

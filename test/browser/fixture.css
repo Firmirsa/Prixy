@@ -1,0 +1,9 @@
+body { font: 16px/1.6 Georgia, serif; margin: 32px; max-width: 760px; color: #222 }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0 }
+.card { border: 1px solid #ddd; padding: 14px } .price { font-size: 24px } sup { font-size: .5em }
+.offscreen { position: absolute; left: -10000px }
+.carousel { overflow: hidden }
+.carousel p { margin: 0 0 0 -1500px; width: 300px }
+.pill { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: #c22; color: #fff }
+.narrow { width: 120px; font-weight: 700 }
+.narrow p { margin: 0; overflow: hidden; white-space: nowrap; font-size: 20px }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><title>Fixture</title>
+<link rel="stylesheet" href="fixture.css">
+<h1>Corner shop</h1>
+<p id="para">Tickets cost $25 online, or $1,299.99 for the £40 upgrade.</p>
+<div class="grid">
+  <div class="card">Teapot<div class="price" id="simple">$49.90</div></div>
+  <div class="card">Amazon style<div class="price" id="amazon"><span class="offscreen">$12.99</span><span aria-hidden="true"><span>$</span><span>12<span>.</span></span><span>99</span></span></div></div>
+  <div class="card">Superscript<div class="price" id="sup"><span>$</span>19<sup>95</sup></div></div>
+  <div class="card">Range<div class="price" id="range">$10–20</div></div>
+  <div class="card">Yen<div class="price" id="yen">¥12,800</div></div>
+  <div class="card">Already euro<div class="price" id="euro">€30</div></div>
+</div>
+<p id="none">ALL 50 states, chapter 12, call 555-0199. <code id="code">$5</code></p>
+<div class="carousel"><p id="slide">Slide $30</p></div>
+<div class="pill" id="pill"><b>-$80</b></div>
+<p>Was <s id="old">$60</s></p>
+<p id="twin"><span>$90</span><span aria-hidden="true">$90</span></p>
+<div class="narrow" id="narrow"><p>¥4,129,850</p></div>
+<p id="rent"><span><b>32,000 </b><i>THB/Mois</i></span> <span><b>7,560,000 </b><i>THB</i></span></p>
+<p id="night"><small>From </small><b>$</b><b>120</b><small>/night</small></p>
+<p id="live">Loading</p>
+<div id="react">$10</div>
+<shop-price id="shadow"></shop-price>
+<script>
+  const root = document.getElementById("shadow").attachShadow({ mode: "open" });
+  root.innerHTML = "<b>$77</b>";
+</script>
+</html>

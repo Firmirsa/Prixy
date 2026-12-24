@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Prixy, design system</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fond); color: var(--texte); font: 16px/1.5 var(--police); font-variant-numeric: tabular-nums; }
+  header { background: var(--jonquille); color: var(--encre); padding: 64px 24px 72px;
+    --z: 14px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 28px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 28px 100%; }
+  .in { max-width: 960px; margin: auto; }
+  header img { display: block; width: min(400px, 90%); margin-bottom: 20px; }
+  main { padding: 48px 24px 80px; display: grid; gap: 64px; }
+  h2 { font-size: 28px; font-weight: 800; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .couleur { height: 150px; padding: 14px; border-radius: var(--r-moyen); display: flex; flex-direction: column; justify-content: end; font-weight: 700; }
+  .couleur small { font-weight: 500; }
+  .logos > div { height: 170px; display: grid; place-items: center; border-radius: var(--r-moyen); }
+  .logos img { height: 72px; max-width: 80%; }
+  .phrase { font-size: 26px; }
+  .label { display: inline-block; font-size: .82em; font-weight: 700; line-height: 1.35; padding: 0 .45em 0 .7em; margin-left: .4em;
+    color: var(--encre); background: var(--jonquille); border-radius: .2em; clip-path: polygon(.4em 0, 100% 0, 100% 100%, .4em 100%, 0 50%); }
+  .type p { margin-bottom: 10px; }
+  .soft { color: var(--texte-doux); font-size: 14px; }
+</style>
+</head>
+<body>
+<header><div class="in"><img src="logo/wordmark-ink.svg" alt="Prixy"><p>Les prix du monde, dans ta devise.</p></div></header>
+<main class="in">
+  <section><h2>Logo</h2><div class="grid logos">
+    <div style="background:#f7f8f3;border:1px solid #d9ddd3"><img src="logo/icon.svg" alt="Icône"></div>
+    <div style="background:#ffd02e"><img src="logo/mark-ink.svg" alt="Signe encre"></div>
+    <div style="background:#17211d;border:1px solid #33433b"><img src="logo/mark-paper.svg" alt="Signe papier"></div>
+    <div style="background:#17211d;border:1px solid #33433b;grid-column:span 2"><img src="logo/logo-paper.svg" alt="Logo complet"></div>
+  </div></section>
+  <section><h2>Couleurs</h2><div class="grid">
+    <div class="couleur" style="background:#ffd02e;color:#17211d">Jonquille<small>#FFD02E</small></div>
+    <div class="couleur" style="background:#17211d;color:#f7f8f3;outline:1px solid #33433b">Encre<small>#17211D</small></div>
+    <div class="couleur" style="background:#f7f8f3;color:#17211d;outline:1px solid #d9ddd3">Papier<small>#F7F8F3</small></div>
+    <div class="couleur" style="background:#1f7a5c;color:#fff">Sapin<small>#1F7A5C</small></div>
+    <div class="couleur" style="background:#c93a22;color:#fff">Tomate<small>#C93A22</small></div>
+  </div></section>
+  <section><h2>L'étiquette</h2>
+    <p class="phrase">La théière coûte $49.90<span class="label">46,73 €</span> et le bol ¥1,200<span class="label">6,93 €</span></p>
+    <p class="soft">Elle pointe vers le prix d'origine et reprend la police du site.</p></section>
+  <section class="type"><h2>Typographie</h2>
+    <p style="font-size:52px;font-weight:800;line-height:1.1">1 299 €</p>
+    <p style="font-size:20px;font-weight:800">Titre, 20 px</p><p style="font-size:14px">Texte courant, 14 px</p><p style="font-size:12px" class="soft">Note, 12 px</p></section>
+</main>
+</body>
+</html>

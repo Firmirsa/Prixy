@@ -1,0 +1,91 @@
+{
+  "name": {
+    "message": "Prixy: prices in your currency"
+  },
+  "description": {
+    "message": "Converts foreign prices into your currency, right on the page. No account, no tracking."
+  },
+  "convertTo": {
+    "message": "I pay in"
+  },
+  "thisSite": {
+    "message": "Convert on this site"
+  },
+  "countNone": {
+    "message": "No foreign prices here"
+  },
+  "countOne": {
+    "message": "1 price converted"
+  },
+  "countMany": {
+    "message": "$COUNT$ prices converted",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "paused": {
+    "message": "Paused here"
+  },
+  "unavailable": {
+    "message": "This page can’t be converted"
+  },
+  "unavailableHint": {
+    "message": "Prixy isn’t active on this tab yet"
+  },
+  "noRates": {
+    "message": "Couldn’t get rates. Check your connection."
+  },
+  "signMeans": {
+    "message": "Here, $SIGN$ means",
+    "placeholders": {
+      "sign": {
+        "content": "$1"
+      }
+    }
+  },
+  "display": {
+    "message": "Display"
+  },
+  "beside": {
+    "message": "Beside"
+  },
+  "replace": {
+    "message": "Instead"
+  },
+  "calculator": {
+    "message": "Quick convert"
+  },
+  "amount": {
+    "message": "Amount"
+  },
+  "from": {
+    "message": "From currency"
+  },
+  "ratesFrom": {
+    "message": "Rates from $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelTitle": {
+    "message": "Original price: $PRICE$ (rate from $DATE$)",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "reload": {
+    "message": "Reload page"
+  },
+  "swap": {
+    "message": "Swap direction"
+  }
+}

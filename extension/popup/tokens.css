@@ -1,0 +1,54 @@
+/* Prixy — jetons de design. Source de vérité : la popup en importe une copie
+   (npm run sync), le futur site pourra reprendre ce fichier tel quel. */
+:root {
+  /* Marque */
+  --jonquille: #ffd02e;       /* l'étiquette ; jamais en texte sur fond clair */
+  --jonquille-vif: #ffbf00;   /* survol, appui */
+  --encre: #17211d;           /* texte, logo */
+  --papier: #f7f8f3;          /* fond clair */
+  --sapin: #1f7a5c;           /* actif, réussite */
+  --menthe: #7fd6b2;          /* actif sur fond sombre */
+  --tomate: #c93a22;          /* erreur */
+
+  /* Rôles, thème clair */
+  --fond: var(--papier);
+  --surface: #ffffff;
+  --texte: var(--encre);
+  --texte-doux: #56625c;
+  --trait: #d9ddd3;
+  --champ: #858f88;           /* bord des champs, 3:1 minimum */
+  --actif: var(--sapin);
+  --erreur: var(--tomate);
+
+  /* Typographie : polices du système, chiffres alignés */
+  --police: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --t-petit: 12px;
+  --t-corps: 14px;
+  --t-titre: 20px;
+  --t-geant: 52px;
+
+  /* Espacements, base 4 */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px;
+
+  /* Formes */
+  --r-petit: 6px;
+  --r-moyen: 10px;
+  --r-rond: 999px;
+  --pointe: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); /* l'étiquette */
+
+  /* Mouvement */
+  --rapide: 140ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: var(--encre);
+    --surface: #22302a;
+    --texte: var(--papier);
+    --texte-doux: #a9b6af;
+    --trait: #33433b;
+    --champ: #74857c;
+    --actif: var(--menthe);
+    --erreur: #ff8a73;
+  }
+}
