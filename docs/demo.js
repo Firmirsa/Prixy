@@ -43,6 +43,7 @@
   function draw() {
     turn++;
     const to = select.value;
+    document.querySelector(".pay .code").textContent = to;
     const chosen = document.querySelector("[name=mode]:checked").value;
     document.querySelectorAll("[data-price]").forEach((el, i) => {
       const { price, other, lang } = el.dataset;

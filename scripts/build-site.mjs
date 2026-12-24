@@ -57,7 +57,7 @@ function page(lang, source) {
   const rows = t.items.map(([city, l, name, now, old]) => `
           <li><span class="city">${city}</span><span class="name" lang="${l}">${name}</span><span class="price">${old ? price(old, l, true) : ""}${price(now, l, false)}</span></li>`).join("");
   const names = new Intl.DisplayNames(t.locale, { type: "currency" });
-  const options = CURRENCIES.map((c) => `<option value="${c}" label="${c}"${c === t.currency ? " selected" : ""}>${c} ${names.of(c)}</option>`).join("");
+  const options = CURRENCIES.map((c) => `<option value="${c}"${c === t.currency ? " selected" : ""}>${c} – ${names.of(c)}</option>`).join("");
   const chrome = STORES.chrome
     ? `<p>${t.storeText}</p><a class="button" href="${STORES.chrome}">${t.addChrome}</a>`
     : `<ol>${t.steps.map((s) => `<li>${s}</li>`).join("")}</ol><a class="button" href="${REPO}/archive/refs/heads/main.zip">${t.download}</a>`;
@@ -104,6 +104,7 @@ function page(lang, source) {
     <div class="pay">
       <label for="currency">${t.pay}</label>
       <div class="field">
+        <span class="code" aria-hidden="true">${t.currency}</span>
         <select id="currency">${options}</select>
         <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M4 4l12 12L28 4"/></svg>
       </div>

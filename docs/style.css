@@ -39,8 +39,10 @@ h1 .tag { /* sur le jaune, l'étiquette s'inverse */
 
 .pay label { display: block; font-weight: 700; }
 .pay .field { position: relative; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--encre); }
-.pay select { appearance: none; border: 0; background: none; color: inherit; width: 100%; padding: 0; cursor: pointer; font: 800 clamp(84px, 12vw, 148px)/1.05 var(--police); letter-spacing: -.04em; }
-.pay option { font-size: 18px; letter-spacing: 0; color: #17211d; background: #fff; }
+.pay .code { font: 800 clamp(84px, 12vw, 148px)/1.05 var(--police); letter-spacing: -.04em; }
+/* Le vrai menu est posé, invisible, sur le code : Safari donne à la liste la taille de son texte. */
+.pay select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 500 16px var(--police); }
+.pay .field:has(select:focus-visible) { outline: 3px solid var(--encre); outline-offset: 6px; }
 .pay svg { position: absolute; right: 4px; width: 32px; pointer-events: none; }
 .pay p { margin-top: 12px; font-size: 16px; }
 
