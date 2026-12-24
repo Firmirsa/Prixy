@@ -8,6 +8,7 @@
     "test:browser": "node test/browser/run.mjs",
     "sync": "cp design/tokens.css extension/popup/tokens.css",
     "site": "node scripts/build-site.mjs",
+    "store": "node scripts/build-store.mjs",
     "logo": "node scripts/build-logo.mjs",
     "zip": "npm run sync && mkdir -p dist && rm -f dist/prixy-chrome.zip && cd extension && zip -qr ../dist/prixy-chrome.zip . -x '.*'"
   }
