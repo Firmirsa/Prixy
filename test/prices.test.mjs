@@ -34,7 +34,24 @@ const CASES = [
   ["$25M", [[25e6, "USD"]]],
   ["$1.5 billion", [[1.5e9, "USD"]]],
   ["3 milliards €", [[3e9, "EUR"]]],
+  // Devises plus rares
+  ["TJS 120", [[120, "TJS"]]],
+  ["25 000 FCFA", [[25000, "XOF"]]],
+  ["5 000 F CFA", [[5000, "XOF"]]],
+  ["KSh 1,500", [[1500, "KES"]]],
+  ["N$250 or EC$40", [[250, "NAD"], [40, "XCD"]]],
+  ["IQD 25,000", [[25000, "IQD"]]],
+  ["LYD 25.500", [[25.5, "LYD"]]],
+  // Le mot qui suit n'est pas une devise
+  ["$5 TOP", [[5, "USD"]]],
   // À ne pas convertir
+  ["TOP 10", []],
+  ["CVE 2024", []],
+  ["BOB 3", []],
+  ["SDG 13", []],
+  ["AWG 12", []],
+  ["BSD 3", []],
+  ["NIO 2", []],
   ["ALL 50 states", []],
   ["TRY 3 days", []],
   ["R 200", []],
@@ -104,4 +121,22 @@ test("¥ déplacé au milieu du nombre par un traducteur", () => {
   assert.deepEqual(read("▼¥409100"), [[409100, "JPY"]]);
   assert.deepEqual(read("4 129 850 ¥"), [[4129850, "JPY"]]);
   assert.deepEqual(read("100 ¥, 200 ¥"), [[100, "JPY"], [200, "JPY"]]);
+});
+
+test("un code qui est aussi un mot est cru si le site le confirme", () => {
+  assert.deepEqual(read("BOB 350", { host: "tienda.com.bo" }), [[350, "BOB"]]);
+  assert.deepEqual(read("TOP 10", { host: "liens.to" }), []);
+  assert.deepEqual(read("9 500 FCFA", { host: "shop.cm" }), [[9500, "XAF"]]);
+  assert.deepEqual(read("FCFA 9 500", { host: "shop.cm" }), []);
+});
+
+test("le mot après un prix en dollars reste dans la page", () => {
+  assert.equal(findPrices("$5 TOP")[0].text, "$5");
+  assert.equal(findPrices("$25.00 CAD")[0].text, "$25.00 CAD");
+});
+
+test("chaque pays mène à une devise de la liste, sans doublon", () => {
+  const { CODES } = globalThis.Prixy;
+  assert.equal(new Set(CODES).size, CODES.length);
+  for (const country of "TJ TN ZA BO KE GT NP UZ MZ EC BJ".split(" ")) assert.ok(CODES.includes(currencyFromLocale(`en-${country}`)), country);
 });

@@ -87,5 +87,31 @@
   },
   "swap": {
     "message": "Inverser le sens"
+  },
+  "reportTitle": {
+    "message": "Un prix mal lu ? Signale-le"
+  },
+  "reportNote": {
+    "message": "Ce texte sera public. Relis-le avant de continuer. Il faut un compte GitHub."
+  },
+  "reportSend": {
+    "message": "Continuer sur GitHub"
+  },
+  "reportSubject": {
+    "message": "Prix mal lu"
+  },
+  "reportBody": {
+    "message": "Site : $SITE$\nPrix écrit sur le site : \nCe que Prixy affiche : \n\nMa devise : $CURRENCY$\nPrixy $VERSION$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      },
+      "currency": {
+        "content": "$2"
+      },
+      "version": {
+        "content": "$3"
+      }
+    }
   }
 }

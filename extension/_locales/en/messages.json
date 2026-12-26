@@ -87,5 +87,31 @@
   },
   "swap": {
     "message": "Swap direction"
+  },
+  "reportTitle": {
+    "message": "Wrong price? Report it"
+  },
+  "reportNote": {
+    "message": "This text will be public. Check it before you continue. You need a GitHub account."
+  },
+  "reportSend": {
+    "message": "Continue on GitHub"
+  },
+  "reportSubject": {
+    "message": "Wrong price"
+  },
+  "reportBody": {
+    "message": "Site: $SITE$\nPrice shown on the site: \nWhat Prixy shows: \n\nMy currency: $CURRENCY$\nPrixy $VERSION$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      },
+      "currency": {
+        "content": "$2"
+      },
+      "version": {
+        "content": "$3"
+      }
+    }
   }
 }

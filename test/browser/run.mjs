@@ -192,6 +192,15 @@ try {
   await popup.shot("popup-light");
   await popup.dark(true);
   await popup.shot("popup-dark");
+  await popup.run(`chrome.tabs.create = async ({ url }) => { window.opened = url; }; document.querySelector("#report summary").click()`);
+  await wait(200);
+  const report = await popup.run(`document.querySelector("#report-text").value`);
+  check("signalement : site, devise et version, sans l'adresse complète", [report.includes("Site : 127.0.0.1\n"), report.includes("Ma devise : EUR"), /Prixy \d+\.\d+\.\d+$/.test(report)], [true, true, true]);
+  check("signalement : rien ne s'ouvre avant le clic", await popup.run(`window.opened ?? null`), null);
+  await popup.run(`document.querySelector("#report-text").value = "Prix & co : 25 €"; document.querySelector("#report-send").click()`);
+  check("signalement : GitHub reçoit le texte relu", await popup.run(`(() => { const u = new URL(window.opened); return [u.origin + u.pathname, u.searchParams.get("body")]; })()`), ["https://github.com/Firmirsa/Prixy/issues/new", "Prix & co : 25 €"]);
+  await popup.run(`document.querySelector("#report-text").value = ${JSON.stringify(report)}`);
+  await popup.shot("popup-report");
   await popup.before(`chrome.tabs.sendMessage = async () => { throw new Error("aucun script"); }`);
   await popup.run("location.reload()");
   await wait(800);

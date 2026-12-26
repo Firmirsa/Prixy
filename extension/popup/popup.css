@@ -79,6 +79,15 @@ button:active { transform: scale(.96); }
 .calc input { min-width: 0; }
 .calc output { grid-column: 1 / -1; font-size: var(--t-titre); font-weight: 800; min-height: 28px; overflow-wrap: anywhere; }
 
+details summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details p { margin: var(--e2) 0; }
+details button { width: 100%; }
+textarea {
+  display: block; width: 100%; padding: var(--e2); resize: vertical; color: var(--texte); background: var(--surface);
+  border: 1.5px solid var(--champ); border-radius: var(--r-petit); font: 500 var(--t-corps)/1.4 var(--police);
+}
+
 footer {
   display: flex; justify-content: space-between; gap: var(--e2); padding: var(--e3) var(--e4);
   font-size: var(--t-petit); color: var(--texte-doux); border-top: 1px solid var(--trait);

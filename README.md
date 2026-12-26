@@ -11,7 +11,7 @@ Extension Chrome et Safari qui affiche les prix étrangers dans ta devise, direc
 
 ## Ce que ça fait
 
-- Repère les prix dans environ 70 devises et pose à côté une étiquette convertie, ou remplace le prix.
+- Repère les prix dans environ 150 devises et pose à côté une étiquette convertie, ou remplace le prix.
 - Choisit ta devise d'après la langue du navigateur. Tu peux la changer.
 - Devine si `$` est américain, canadien, australien… d'après le site. Si c'est faux, tu corriges pour ce site dans la fenêtre de l'extension.
 - Garde le prix d'origine au survol, et reste discret sur les anciens prix barrés.
@@ -23,6 +23,10 @@ La conversion est indicative : ta banque applique son propre taux et parfois des
 ## Installer
 
 ### Chrome, Edge, Brave, Arc
+
+[Ajouter Prixy depuis le Chrome Web Store](https://chromewebstore.google.com/detail/pbhjfdhhadlimdjahmjfmdcaofncbmph).
+
+Pour installer la version de développement à la main :
 
 1. Ouvrir `chrome://extensions` et activer le **mode développeur**.
 2. Cliquer sur **Charger l'extension non empaquetée** et choisir le dossier `extension/`.

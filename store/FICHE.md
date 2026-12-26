@@ -14,7 +14,7 @@ Prixy affiche les prix étrangers dans ta devise, directement sur la page. Tu n'
 Choisis ta devise une fois. Ensuite, chaque prix étranger reçoit une petite étiquette avec sa conversion. Tu peux aussi remplacer le prix d'origine : il reste visible au survol.
 
 CE QU'IL SAIT LIRE
-• Environ 70 devises, avec leurs signes et leurs façons d'écrire les nombres
+• Environ 150 devises, avec leurs signes et leurs façons d'écrire les nombres
 • Les centimes en exposant, les prix « par mois » ou « par nuit », les fourchettes
 • Les anciens prix barrés, qui restent barrés
 • Les différents dollars : Prixy regarde le site pour décider. S'il se trompe, tu corriges une fois et il s'en souvient
@@ -41,7 +41,7 @@ Prixy shows foreign prices in your own currency, right on the page. No more conv
 Pick your currency once. Each foreign price then gets a small tag with its conversion. You can also replace the original price: it stays visible when you hover.
 
 WHAT IT READS
-• About 70 currencies, with their signs and number formats
+• About 150 currencies, with their signs and number formats
 • Raised cents, "per month" or "per night" prices, ranges
 • Old crossed-out prices, which stay crossed out
 • The different dollars: Prixy looks at the site to decide. If it gets one wrong, correct it once and it remembers

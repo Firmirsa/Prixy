@@ -101,6 +101,17 @@
     timer = setTimeout(async () => { page = (await askPage()) || page; showPage(); }, 350);
   }
 
+  // ---------- Signaler un prix mal lu ----------
+
+  // Rien ne part d'ici tout seul : la personne relit et corrige le texte, puis
+  // GitHub s'ouvre avec ce texte prérempli, et c'est elle qui publie.
+  function fillReport() {
+    if (!$("report").open || $("report-text").value) return;
+    $("report-text").value = t("reportBody", page?.host || "", settings.currency, api.runtime.getManifest().version);
+  }
+  const reportUrl = () =>
+    `https://github.com/Firmirsa/Prixy/issues/new?${new URLSearchParams({ title: t("reportSubject"), body: $("report-text").value })}`;
+
   // ---------- Démarrage ----------
 
   fill($("currency"), codes, (c) => `${c} · ${nameOf(c)}`);
@@ -111,6 +122,11 @@
   $("currency").addEventListener("change", async (e) => { await save({ currency: e.target.value }); showCurrency(); refreshSoon(); });
   $("amount").addEventListener("input", showResult);
   $("from").addEventListener("change", showResult);
+  $("report").addEventListener("toggle", () => {
+    fillReport();
+    if ($("report").open) $("report-send").scrollIntoView({ block: "end" });
+  });
+  $("report-send").addEventListener("click", () => api.tabs.create({ url: reportUrl() }));
   $("swap").addEventListener("click", () => { reversed = !reversed; showResult(); });
   // Onglet ouvert avant l'installation : le script n'y est pas encore.
   $("reload").addEventListener("click", async () => {

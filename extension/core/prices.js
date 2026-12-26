@@ -77,6 +77,10 @@
       if (g.code && P.AMBIGUOUS[sign]?.options.includes(g.code)) currency = g.code;
       if (!currency) continue;
 
+      // « FCFA 9 500 » : l'espace ordinaire n'est pas lu après un signe. Ces francs se comptent
+      // en milliers, donc mieux vaut ne rien afficher que « 9 ».
+      if (sign === "FCFA" && g.num1 && /^ \d{3}(?!\d)/.test(text.slice(m.index + m[0].length))) continue;
+
       const parse = (raw) => parseNumber(raw, currency, context.lang);
       let amount, max = null;
       if (g.num4) amount = Number(g.num4.replace(/\D/g, "") + g.tail);
@@ -90,9 +94,12 @@
       amount *= factor;
       if (max !== null) max *= factor;
       if (!Number.isFinite(amount) || amount === 0) continue;
+      // « $5 TOP » : le code qui suit n'est pas celui du prix, il reste dans la page.
+      const own = g.code && g.code !== currency ? m[0].slice(0, -g.code.length).trimEnd() : m[0];
+      const code = own === m[0] ? g.code : undefined;
       found.push({
-        index: m.index, length: m[0].length, text: m[0], sign, written: [rawSign, g.code].filter(Boolean), currency, amount, max,
-        compact: factor > 1, ambiguous: sign in P.AMBIGUOUS && !g.code,
+        index: m.index, length: own.length, text: own, sign, written: [rawSign, code].filter(Boolean), currency, amount, max,
+        compact: factor > 1, ambiguous: sign in P.AMBIGUOUS && !code,
       });
     }
     return found;
