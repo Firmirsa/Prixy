@@ -9,7 +9,7 @@ import SHOP from "../site/shop.mjs";
 import texts from "../site/texts.mjs";
 
 // À remplir quand Prixy sera publié : les boutons du site changent tout seuls.
-const STORES = { chrome: null, safari: null };
+const STORES = { chrome: "https://chromewebstore.google.com/detail/pbhjfdhhadlimdjahmjfmdcaofncbmph", safari: null };
 
 const REPO = "https://github.com/Firmirsa/Prixy";
 const SITE = "https://firmirsa.github.io/Prixy/";
